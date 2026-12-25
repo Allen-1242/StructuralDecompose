@@ -12,7 +12,7 @@ other common trend fitting algorithms as well.
 
 StructuralDecompose primarily relies on ‘Strucchange’ and ‘changepoints’
 for the detection of breakpoints. Other packages will be added soon.
-Currently the smoothening algorithm defaults to loess, but we will add
+Currently the smoothening algorithm defaults to lowess, but we will add
 further smoothening algorithms in the future.
 
 ``` r
@@ -95,11 +95,36 @@ Let’s see it’s behavior with StructuralDecompose
 
 
 Results <- StructuralDecompose::StructuralDecompose(Data = data)
-  
-matplot(cbind(Results$trend_line, data), type = 'l', xlab = 'Years', ylab = 'Annual Flow of the Nile (10^8 m^3', main = 'New Trend vs Base Data')
 ```
 
-![](Example-Walkthrough_files/figure-html/New%20smoothening%20with%20old%20data-1.png)
+The breakpoints include the start (0) and the end of the series. Any
+value in between is a level shift that the algorithm found. The series
+starts in 1871, so we can turn its position into a year.
+
+``` r
+
+Results$breakpoints
+#> [1]   0  28 100
+
+level_shift <- setdiff(Results$breakpoints, c(0, length(data)))
+shift_year <- 1870 + level_shift
+shift_year
+#> [1] 1898
+```
+
+The dashed red line marks the breakpoint. 1898 is the last year of the
+higher level, before the flow drops.
+
+``` r
+
+years <- 1870 + seq_along(data)
+
+matplot(years, cbind(Results$trend_line, data), type = 'l', lty = 1, col = c('blue', 'grey40'), xlab = 'Years', ylab = 'Annual Flow of the Nile (10^8 m^3)', main = 'New Trend vs Base Data')
+abline(v = shift_year, col = 'red', lty = 2)
+legend('topright', legend = c('Trend', 'Data', 'Breakpoint'), col = c('blue', 'grey40', 'red'), lty = c(1, 1, 2), bty = 'n')
+```
+
+![](Example-Walkthrough_files/figure-html/New%20trend%20with%20breakpoint-1.png)
 
 As we can see, the algorithm treats the series as two separate time
 series, and smoothens each one. This delivers a superior decomposition.

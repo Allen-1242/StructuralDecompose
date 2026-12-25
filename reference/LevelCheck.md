@@ -5,7 +5,7 @@ Minimum level length checks
 ## Usage
 
 ``` r
-LevelCheck(timeseries, level_length = 10, breaks)
+LevelCheck(timeseries, breaks, level_length = 10, max_iter = 1e+05)
 ```
 
 ## Arguments
@@ -14,17 +14,21 @@ LevelCheck(timeseries, level_length = 10, breaks)
 
   Given time series
 
-- level_length:
-
-  Mean distance between two levels
-
 - breaks:
 
-  breakpoints returned
+  Breakpoints returned
+
+- level_length:
+
+  Minimum number of points required for a level
+
+- max_iter:
+
+  Maximum number of merge iterations, used as an infinite loop guard
 
 ## Value
 
-The series cleaned with the minimum level check
+The cleaned set of breakpoints
 
 ## Examples
 

@@ -60,20 +60,24 @@
 
 
 <dt id="arg-frequency">frequency<a class="anchor" aria-label="anchor" href="#arg-frequency"></a></dt>
-<dd><p>Timeseries frequency, defaults to 12 points</p></dd>
+<dd><p>Time series frequency, defaults to 52 points</p></dd>
 
 
 <dt id="arg-break-algorithm">break_algorithm<a class="anchor" aria-label="anchor" href="#arg-break-algorithm"></a></dt>
-<dd><p>Breakpoint algorithm to be used. Defaults to strucchange</p></dd>
+<dd><p>Breakpoint algorithm to be used. One of
+'strucchange', 'changepoint' or 'segmented'. Defaults to 'strucchange'</p></dd>
 
 
 <dt id="arg-break-level">break_level<a class="anchor" aria-label="anchor" href="#arg-break-level"></a></dt>
-<dd><p>Additional parameters for breakpoint algorithm</p></dd>
+<dd><p>Additional parameter for the breakpoint algorithm.
+For 'strucchange' this is the minimal segment size h, as a fraction of
+the series length. Short series need a larger value. Defaults to 0.05</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A list of breakpoints</p>
+    <p>A numeric vector of breakpoints, always including 0 and the
+  series length</p>
     </div>
 
     <div class="section level2">
@@ -81,8 +85,9 @@
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">BreakPoints</span><span class="op">(</span>timeseries <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">100</span><span class="op">)</span>, frequency <span class="op">=</span> <span class="fl">52</span>, break_level <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [1]   0   5  11  17  22  28  33  38  43  48  53  59  64  69  74  79  84  89  94</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [20] 100</span>
-<span class="r-in"><span><span class="fu">BreakPoints</span><span class="op">(</span>timeseries <span class="op">=</span> <span class="fu">StructuralDecompose</span><span class="fu">::</span><span class="va"><a href="Nile_dataset.html">Nile_dataset</a></span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span>, frequency <span class="op">=</span> <span class="fl">52</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1]   0 100</span>
+<span class="r-in"><span><span class="fu">BreakPoints</span><span class="op">(</span>timeseries <span class="op">=</span> <span class="fu">StructuralDecompose</span><span class="fu">::</span><span class="va"><a href="Nile_dataset.html">Nile_dataset</a></span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span>,</span></span>
+<span class="r-in"><span>            frequency <span class="op">=</span> <span class="fl">52</span>, break_level <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1]   0  28 100</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

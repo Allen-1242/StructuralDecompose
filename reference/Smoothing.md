@@ -1,11 +1,17 @@
-# Smoothening of the time series
+# Smoothing of the time series
 
-Smoothening of the time series
+Smoothing of the time series
 
 ## Usage
 
 ``` r
-Smoothing(timeseries, frequency = 52, smoothening_algorithm = "lowess", breaks)
+Smoothing(
+  timeseries,
+  breaks,
+  frequency = 52,
+  smoothing_algorithm = "lowess",
+  span = 0.3
+)
 ```
 
 ## Arguments
@@ -14,25 +20,26 @@ Smoothing(timeseries, frequency = 52, smoothening_algorithm = "lowess", breaks)
 
   Given time series
 
-- frequency:
-
-  Timeseries frequency, defaults to 12 points
-
-- smoothening_algorithm:
-
-  Smoothening algorithm required
-
 - breaks:
 
-  Breakpoints identified by the previous algorithm
+  Breakpoints identified by the previous algorithms
 
-- lowess:
+- frequency:
 
-  Lowess smoothener
+  Time series frequency, defaults to 52 points
+
+- smoothing_algorithm:
+
+  Smoothing algorithm to use. One of 'lowess', 'SMA' or 'loess'.
+  Defaults to 'lowess'
+
+- span:
+
+  Smoother span passed to the lowess and loess algorithms
 
 ## Value
 
-The smoothened time series
+The smoothed trend line
 
 ## Examples
 
@@ -55,11 +62,11 @@ Smoothing(timeseries = StructuralDecompose::Nile_dataset[,1], breaks = c(4, 50, 
 #>  [99]  739.5270  712.9395
 
 Smoothing(timeseries = runif(n = 50, min = 1, max = 10), breaks = c(4, 20, 30))
-#>  [1] 7.298464 2.980003 7.551918 2.953760 4.747184 4.911036 4.662583 4.657151
-#>  [9] 5.777574 8.208536 9.224494 8.978117 8.083902 7.607224 8.031155 8.584173
-#> [17] 6.884181 4.494536 4.521065 7.145432 8.799541 3.146078 1.040467 9.491648
-#> [25] 4.943235 7.755430 7.010342 4.671759 4.161239 7.642824 5.631466 5.324776
-#> [33] 4.957515 5.266540 4.789999 4.617750 4.428589 4.604423 5.010180 5.658568
-#> [41] 5.428907 5.703117 6.257736 6.524101 6.768329 7.032209 6.676569 7.100549
-#> [49] 7.798273 8.318584
+#>  [1] 4.143691 9.525864 2.944900 1.288834 3.693128 5.085376 4.540353 2.467138
+#>  [9] 4.108801 5.233306 6.358776 5.395494 6.374680 5.874625 6.954223 7.053213
+#> [17] 7.749902 7.595150 8.137576 8.027159 4.755429 2.242674 1.727605 6.903844
+#> [25] 6.418035 6.912962 3.963854 9.815268 7.436675 8.853673 8.444358 6.970813
+#> [33] 5.339318 4.601434 4.767387 4.946329 5.791052 6.424406 6.716202 7.047773
+#> [41] 6.452736 6.127718 5.732785 6.381043 6.966357 7.386720 7.322252 6.557090
+#> [49] 5.312376 3.946857
 ```

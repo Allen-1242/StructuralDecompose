@@ -23,7 +23,7 @@ You can install it like so:
 | Type | Source | Command |
 |----|----|----|
 | Release | CRAN | `install.packages("StructuralDecompose")` |
-| Development | GitHub | `devtools::install_github("StructuralDecompose/StructuralDecompose")` |
+| Development | GitHub | `devtools::install_github("Allen-1242/StructuralDecompose")` |
 
 Once installed, load the package using:
 
@@ -43,7 +43,8 @@ library(StructuralDecompose)
 - [`MeanCleaning()`](MeanCleaning.md) : Mean level checks
 - [`MedianCleaning()`](MedianCleaning.md) : Median level checks
 - [`Nile_dataset`](Nile_dataset.md) : Nile River Dataset
-- [`Smoothing()`](Smoothing.md) : Smoothening of the time series
+- [`SeasonalBreaks()`](SeasonalBreaks.md) : Seasonal breakpoint pruning
+- [`Smoothing()`](Smoothing.md) : Smoothing of the time series
 - [`StructuralDecompose()`](StructuralDecompose.md) : Main decomposition
   algorithm
 

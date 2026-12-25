@@ -49,10 +49,10 @@
 <span>  break_algorithm <span class="op">=</span> <span class="st">"strucchange"</span>,</span>
 <span>  smoothening_algorithm <span class="op">=</span> <span class="st">"lowess"</span>,</span>
 <span>  break_level <span class="op">=</span> <span class="fl">0.05</span>,</span>
-<span>  median_level <span class="op">=</span> <span class="fl">0.5</span>,</span>
-<span>  mean_level <span class="op">=</span> <span class="fl">0.5</span>,</span>
+<span>  median_level <span class="op">=</span> <span class="fl">0.1</span>,</span>
+<span>  mean_level <span class="op">=</span> <span class="fl">0.25</span>,</span>
 <span>  level_length <span class="op">=</span> <span class="fl">12</span>,</span>
-<span>  conf_level <span class="op">=</span> <span class="fl">0.5</span>,</span>
+<span>  conf_level <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  window_len <span class="op">=</span> <span class="fl">12</span>,</span>
 <span>  plot <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -67,11 +67,11 @@
 
 
 <dt id="arg-frequency">frequency<a class="anchor" aria-label="anchor" href="#arg-frequency"></a></dt>
-<dd><p>Frequency of the tine series</p></dd>
+<dd><p>Frequency of the time series</p></dd>
 
 
 <dt id="arg-break-algorithm">break_algorithm<a class="anchor" aria-label="anchor" href="#arg-break-algorithm"></a></dt>
-<dd><p>breakpoints algorithm used. Defaults to strucchange</p></dd>
+<dd><p>Breakpoints algorithm used. Defaults to strucchange</p></dd>
 
 
 <dt id="arg-smoothening-algorithm">smoothening_algorithm<a class="anchor" aria-label="anchor" href="#arg-smoothening-algorithm"></a></dt>
@@ -79,11 +79,13 @@
 
 
 <dt id="arg-break-level">break_level<a class="anchor" aria-label="anchor" href="#arg-break-level"></a></dt>
-<dd><p>Break level for the breakpoints algorithm</p></dd>
+<dd><p>Break level for the breakpoints algorithm. For
+'strucchange' this is the minimal segment size, as a fraction of the
+series length. Short series need a larger value. Defaults to 0.05</p></dd>
 
 
 <dt id="arg-median-level">median_level<a class="anchor" aria-label="anchor" href="#arg-median-level"></a></dt>
-<dd><p>Average median distance between two level</p></dd>
+<dd><p>Average median distance between two levels</p></dd>
 
 
 <dt id="arg-mean-level">mean_level<a class="anchor" aria-label="anchor" href="#arg-mean-level"></a></dt>
@@ -99,158 +101,161 @@
 
 
 <dt id="arg-window-len">window_len<a class="anchor" aria-label="anchor" href="#arg-window-len"></a></dt>
-<dd><p>Length of the Moving window for Anomaly Detection</p></dd>
+<dd><p>Length of the moving window for Anomaly Detection</p></dd>
 
 
 <dt id="arg-plot">plot<a class="anchor" aria-label="anchor" href="#arg-plot"></a></dt>
-<dd><p>True of False indicating if you want the internal plots to be generated</p></dd>
+<dd><p>TRUE or FALSE indicating if a summary plot of the decomposition
+should be drawn</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>The decomposed time series along with a host of other metrics</p>
+    <p>A list containing the anomalies, the trend line, the deseasonalized
+  series, the final breakpoints and the STL trend, seasonality and
+  remainder components</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">StructuralDecompose</span><span class="op">(</span>Data <span class="op">=</span> <span class="fu">StructuralDecompose</span><span class="fu">::</span><span class="va"><a href="Nile_dataset.html">Nile_dataset</a></span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $anomalies</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1]  7  9 12 18 25 26 28 32 39 43 46 47 59 84 94</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  7 18 43 46 47 76 94</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $trend_line</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [1] 1132.6414 1127.7249 1122.8799 1118.1309 1113.5251 1109.1044 1104.9009</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [8] 1100.9425 1097.2713 1093.9101 1090.8337 1087.9628 1085.1639 1082.2270</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [15] 1078.8593 1077.4766 1075.0220 1071.2022 1065.9538 1059.3129 1051.4334</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [22] 1042.5699 1033.1416 1023.1102 1012.4993 1001.5739  990.6492  979.6720</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [29]  968.1119  955.4056  941.3736  926.1223  910.2829  895.1017  881.6144</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [36]  870.2716  861.2360  854.3718  849.5573  846.5968  845.0726  844.2166</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [43]  843.2879  841.6887  839.4095  836.7515  833.9392  831.1646  828.5177</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [50]  826.3109  825.0823  825.2013  826.8053  829.4168  832.4399  835.2395</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [57]  837.3651  838.6601  839.3156  839.5099  839.2957  838.6227  837.7486</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [64]  837.0697  836.9403  837.4794  838.5937  839.7983  840.5090  840.4231</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [71]  839.7779  838.9286  838.3233  838.1007  838.3640  839.5720  842.0796</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [78]  846.0802  851.4910  857.9386  865.0322  872.2299  878.8293  884.2546</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [85]  888.1896  890.4884  888.0231  884.1477  879.9246  875.6166  871.2662</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [92]  866.8725  862.4037  857.8173  853.0628  848.0717  842.7768  837.1301</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [99]  831.0880  824.6332</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [1] 1113.7952 1123.4985 1133.8035 1141.2972 1152.1885 1176.7944 1193.5417</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [8] 1183.9578 1165.1440 1124.9983 1078.2577 1038.8314 1016.1119 1013.5788</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [15] 1017.0712 1000.0993  993.5923 1010.5080 1032.5892 1063.9427 1114.7724</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [22] 1161.8589 1193.8068 1206.4561 1192.9893 1160.7120 1126.6172 1087.1506</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [29]  815.9799  820.0504  823.8792  827.4275  830.6247  833.4438  835.8116</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [36]  837.6461  838.9706  839.8766  840.5047  841.8558  843.8945  844.7505</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [43]  843.4580  839.3641  833.2900  827.3076  822.8235  821.5792  822.8092</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [50]  824.4844  824.7536  822.8040  819.5948  816.8564  815.8653  817.7451</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [57]  822.3358  828.3338  834.7463  841.6691  848.1467  853.0420  855.2448</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [64]  854.4142  851.0954  846.2720  840.8253  836.1653  832.7186  829.3307</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [71]  825.7343  822.5417  820.0981  818.9695  819.8249  823.6555  830.8459</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [78]  840.6545  850.5332  859.2208  866.7158  872.8092  877.7563  882.2516</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [85]  887.6070  894.7940  902.7604  909.2587  912.7013  911.3929  898.6869</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [92]  884.4301  870.4086  856.4936  842.4796  828.1744  813.4204  798.1324</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [99]  782.2209  765.6697</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $Deseasonalized_Series</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           Jan         Feb         Mar         Apr         May         Jun</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  -16.301071    7.212120 -130.146716   33.842108   22.913295  106.587534</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2   21.176401 -113.290058  -29.126178 -175.503529   81.416363 -216.510323</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  243.841057  193.363115   69.083936   62.301068 -217.673477  -59.713677</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -172.895693  140.565172  230.175912   64.376235  -37.634240  -62.524662</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  -68.177335  -30.373880  -27.349145  -38.228239   13.633086   88.275101</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  -61.955409    1.314332   36.984558   48.903328  123.498103  115.212542</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  -29.982991 -121.163662   -7.630840  142.401040   -5.641195   83.611712</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8   26.150750   70.448628  -61.289958  -19.174691   71.513831   -4.924663</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9   72.563522 -144.193133  -87.354843 -142.660146                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1    4.060146   15.149540 -134.632246   15.929741  -38.512671   25.026435</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   91.743458  -40.930687   39.100072  -92.872311  140.083475 -169.687154</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3   64.865986   37.936083  -60.445975  -39.923607  -88.304075   61.770416</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -149.115278  158.771507  245.666488   74.371121  -59.218741  -76.929637</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  -60.953880  -24.836325  -20.582375  -30.577066   -1.919028   86.964398</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  -69.291372   -9.393887   25.926428   36.812716   86.580385   92.548823</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  -10.242749  -98.321480   17.346375  163.571451  -17.170140   75.166328</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8   28.248369   69.854028  -69.589186  -39.031768   15.974486  -54.572039</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  103.434947 -101.484364  -32.049705  -78.442766                        </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           Jul         Aug         Sep         Oct         Nov         Dec</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -178.362310  107.640463  280.629063   -2.777303 -110.181835 -164.883341</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2    5.584820   59.270138   56.466998  118.562916  102.510278  214.969303</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3   46.165053 -253.539298   37.617500 -110.968938 -194.962485   33.807910</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -273.749268  -39.105700 -129.509072  234.381308  251.712758  -11.085086</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  -20.901286  -11.656483  -85.464717  -91.527316  186.336306  -92.430391</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6   96.944961  148.784723  -61.608596 -213.290334 -205.126002   -4.849105</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  110.047580   10.644431 -113.131784 -172.097124  -55.177400  153.824891</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  262.272386   17.710485   46.496708  263.315467   44.589118 -113.992247</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -273.861590   22.372443  216.821683  -26.332247  -89.232155 -106.897220</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   32.090884   52.387527   -2.806726    6.807090  -49.781180   40.478021</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  156.800866 -157.097266  121.340970  -41.777803 -140.785997   75.288049</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -280.777854  -39.033869 -119.324295  251.358397  271.202093    7.354971</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  -11.185212    3.585178  -66.370096  -73.667775  199.279293  -85.734951</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6   87.854848  150.164940  -49.752947 -194.664651 -182.708740   20.392462</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  104.146895    7.109418 -110.750079 -165.143178  -45.730700  164.682494</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  227.993214   -2.099822   42.557072  272.172481   63.545936  -85.240239</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 9                                                                        </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $breakpoints</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1]   0 100</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1]   0  28 100</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $trend</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           Jan         Feb         Mar         Apr         May         Jun</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1   1.2421572   1.9488900   2.6556229   1.8374821   1.0193414  -0.9987736</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 -35.5664255 -39.6878214 -43.8092173 -36.5350731 -29.2609290  -7.8819454</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  77.4646221  64.8418089  52.2189956  31.0445142   9.8700328 -12.5170711</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -27.8149987 -26.5430151 -25.2710315 -15.6843846  -6.0977376   0.8006031</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  10.1603451  11.1176238  12.0749026   4.7387211  -2.5974605  -6.9782883</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  16.6574764  23.8771710  31.0968656  27.9809336  24.8650016  16.4780471</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7 -24.2336794 -21.7806176 -19.3275558 -13.9802033  -8.6328507  -2.6471656</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8   8.0227433  18.8045669  29.5863905  41.9583684  54.3303462  56.0570166</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9 -25.6243660 -42.7271398 -59.8299135 -78.6256823                        </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           Jul         Aug         Sep         Oct         Nov         Dec</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  -3.0168887  -5.2800027  -7.5431168 -12.4592535 -17.3753903 -26.4709079</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  13.4970381  35.3131995  57.1293608  68.7867615  80.4441623  78.9543922</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 -34.9041749 -42.6844611 -50.4647473 -43.7418287 -37.0189100 -32.4169544</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4   7.6989438   3.7825804  -0.1337831  -2.2389057  -4.3440284   2.9081583</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 -11.3591160  -9.6159925  -7.8728690  -3.8135349   0.2457991   8.4516377</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6   8.0910927   0.5749302  -6.9412322 -13.4265367 -19.9118411 -22.0727602</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7   3.3385196   5.7046547   8.0707899   5.8898717   3.7089534   5.8658483</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  57.7836871  44.9076405  32.0315939  18.2178416   4.4040893 -10.6101384</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9                                                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            Jan          Feb          Mar          Apr          May          Jun</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -33.93522807 -32.30861722 -30.68200637 -28.97127308 -27.26053979 -25.70546806</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  -9.32703206  -8.26573195  -7.20443184  -6.99279275  -6.78115365  -3.23446126</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3   2.56605218   3.29811841   4.03018465   2.14195196   0.25371928  -2.85419500</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4   7.99809084   0.87177596  -6.25453891  -1.44059116   3.37335660   8.34655569</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  17.33395337  18.57651767  19.81908198  12.48881495   5.15854791   0.40656976</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  14.54733241  19.92684885  25.30636529  22.12001752  18.93366975  12.45135900</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7 -11.25032361  -9.57212244  -7.89392127  -4.04863576  -0.20335025   4.22585750</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  -0.35914415   7.86477334  16.08869084  27.61070127  39.13271170  42.43010896</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9   6.58000153  -2.15116226 -10.88232604 -21.03887496                          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            Jul          Aug          Sep          Oct          Nov          Dec</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -24.15039632 -22.69741030 -21.24442428 -17.67426569 -14.10410711 -11.71556959</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   0.31223114   1.53049405   2.74875695   2.13555165   1.52234635   2.04419927</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  -5.96210927  -1.54529198   2.87152532   9.71195746  16.55238960  12.27524022</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  13.31975478   9.11663002   4.91350525   3.24129979   1.56909434   9.45152385</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  -4.34540839  -3.40023268  -2.45505698   0.02865677   2.51237051   8.52985146</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6   5.96904826   1.72021209  -2.52862409  -5.98093617  -9.43324826 -10.34178593</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7   8.65506525   9.38193319  10.10880112   5.61796184   1.12712255   0.38398920</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  45.72750622  39.68517930  33.64285238  27.20568058  20.76850878  13.67425515</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9                                                                              </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $seasonality</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           Jan         Feb         Mar         Apr         May         Jun</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1    3.659677   25.063010  -29.733169   58.026966   23.561600  -55.691921</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2    3.659677   25.063010  -29.733169   58.026966   23.561600  -55.691921</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3    3.659677   25.063010  -29.733169   58.026966   23.561600  -55.691921</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4    3.659677   25.063010  -29.733169   58.026966   23.561600  -55.691921</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5    3.659677   25.063010  -29.733169   58.026966   23.561600  -55.691921</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6    3.659677   25.063010  -29.733169   58.026966   23.561600  -55.691921</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7    3.659677   25.063010  -29.733169   58.026966   23.561600  -55.691921</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8    3.659677   25.063010  -29.733169   58.026966   23.561600  -55.691921</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9    3.659677   25.063010  -29.733169   58.026966                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1    2.144679   21.351934  -36.171226   52.773045   46.324195  -41.820836</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2    2.144679   21.351934  -36.171226   52.773045   46.324195  -41.820836</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3    2.144679   21.351934  -36.171226   52.773045   46.324195  -41.820836</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4    2.144679   21.351934  -36.171226   52.773045   46.324195  -41.820836</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5    2.144679   21.351934  -36.171226   52.773045   46.324195  -41.820836</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6    2.144679   21.351934  -36.171226   52.773045   46.324195  -41.820836</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7    2.144679   21.351934  -36.171226   52.773045   46.324195  -41.820836</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8    2.144679   21.351934  -36.171226   52.773045   46.324195  -41.820836</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9    2.144679   21.351934  -36.171226   52.773045                        </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           Jul         Aug         Sep         Oct         Nov         Dec</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -113.538616   21.417009   -7.900391   48.867217   14.348092   11.920512</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 -113.538616   21.417009   -7.900391   48.867217   14.348092   11.920512</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 -113.538616   21.417009   -7.900391   48.867217   14.348092   11.920512</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -113.538616   21.417009   -7.900391   48.867217   14.348092   11.920512</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 -113.538616   21.417009   -7.900391   48.867217   14.348092   11.920512</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 -113.538616   21.417009   -7.900391   48.867217   14.348092   11.920512</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7 -113.538616   21.417009   -7.900391   48.867217   14.348092   11.920512</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8 -113.538616   21.417009   -7.900391   48.867217   14.348092   11.920512</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -106.680112   23.669761  -11.965697   41.333960    5.974428    3.065869</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 -106.680112   23.669761  -11.965697   41.333960    5.974428    3.065869</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 -106.680112   23.669761  -11.965697   41.333960    5.974428    3.065869</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -106.680112   23.669761  -11.965697   41.333960    5.974428    3.065869</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 -106.680112   23.669761  -11.965697   41.333960    5.974428    3.065869</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 -106.680112   23.669761  -11.965697   41.333960    5.974428    3.065869</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7 -106.680112   23.669761  -11.965697   41.333960    5.974428    3.065869</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8 -106.680112   23.669761  -11.965697   41.333960    5.974428    3.065869</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 9                                                                        </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $remainder</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            Jan          Feb          Mar          Apr          May          Jun</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  -17.5432285    5.2632298 -132.8023390   32.0046259   21.8939539  107.5863076</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2   56.7428264  -73.6022366   14.6830398 -138.9684562  110.6772922 -208.6283775</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  166.3764347  128.5213059   16.8649408   31.2565540 -227.5435099  -47.1966056</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -145.0806940  167.1081875  255.4469438   80.0606192  -31.5365028  -63.3252654</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  -78.3376805  -41.4915041  -39.4240478  -42.9669598   16.2305463   95.2533890</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  -78.6128853  -22.5628388    5.8876921   20.9223944   98.6331018   98.7344947</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7   -5.7493119  -99.3830447   11.6967162  156.3812434    2.9916559   86.2588778</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8   18.1280069   51.6440610  -90.8763481  -61.1330589   17.1834848  -60.9816799</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9   98.1878883 -101.4659935  -27.5249295  -64.0344638                          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   37.9953737   47.4581576 -103.9502392   44.9010138  -11.2521312   50.7319029</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  101.0704905  -32.6649549   46.3045037  -85.8795183  146.8646289 -166.4526931</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3   62.2999334   34.6379645  -64.4761595  -42.0655587  -88.5577942   64.6246107</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -157.1133690  157.8997312  251.9210266   75.8117123  -62.5920972  -85.2761926</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  -78.2878332  -43.4128427  -40.4014570  -43.0658813   -7.0775757   86.5578282</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  -83.8387041  -29.3207357    0.6200626   14.6926981   67.6467150   80.0974636</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7    1.0075747  -88.7493571   25.2402961  167.6200867  -16.9667893   70.9404706</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8   28.6075134   61.9892546  -85.6778764  -66.6424692  -23.1582259  -97.0021477</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9   96.8549451  -99.3332016  -21.1673792  -57.4038907                          </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            Jul          Aug          Sep          Oct          Nov          Dec</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -175.3454218  112.9204659  288.1721800    9.6819503  -92.8064452 -138.4124329</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2   -7.9122182   23.9569385   -0.6623624   49.7761542   22.0661157  136.0149113</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3   81.0692275 -210.8548372   88.0822477  -67.2271090 -157.9435747   66.2248648</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -281.4482115  -42.8882807 -129.3752893  236.6202138  256.0567861  -13.9932440</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5   -9.5421702   -2.0404901  -77.5918484  -87.7137810  186.0905074 -100.8820291</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6   88.8538681  148.2097928  -54.6673642 -199.8637970 -185.2141611   17.2236553</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  106.7090605    4.9397758 -121.2025744 -177.9869959  -58.8863536  147.9590430</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  204.4886990  -27.1971558   14.4651145  245.0976255   40.1850291 -103.3821087</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -249.7111933   45.0698535  238.0661070   -8.6579817  -75.1280479  -95.1816504</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   31.7786525   50.8570327   -5.5554832    4.6715388  -51.3035259   38.4338221</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  162.7629754 -155.5519745  118.4694443  -51.4897608 -157.3383864   63.0128087</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -294.0976091  -48.1504989 -124.2378003  248.1170977  269.6329986   -2.0965528</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5   -6.8398039    6.9854104  -63.9150395  -73.6964317  196.7669226  -94.2648022</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6   81.8858000  148.4447283  -47.2243232 -188.6837148 -173.2754921   30.7342475</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7   95.4918301   -2.2725152 -120.8588805 -170.7611403  -46.8578221  164.2985046</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  182.2657082  -41.7850012    8.9142193  244.9668001   42.7774268  -98.9144944</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 9                                                                              </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">StructuralDecompose</span><span class="op">(</span>Data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">50</span>, min <span class="op">=</span> <span class="fl">1</span>, max <span class="op">=</span> <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $anomalies</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  2  6 10 35 42</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> integer(0)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $trend_line</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 4.175138 4.108641 4.066601 4.041519 4.024664 4.013865 4.016407 4.097851</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] 4.433594 4.756974 5.090278 5.472748 5.931888 6.374898 6.717487 6.891046</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [17] 6.891452 6.687846 6.412101 6.164513 5.980492 5.789847 5.670809 5.665345</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [25] 5.864478 6.280410 6.728110 7.009632 7.039903 6.863309 6.637170 6.409378</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [33] 6.145832 5.888451 5.722091 5.697741 5.795643 5.949809 6.076040 6.246173</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [41] 6.420178 6.555429 6.656790 6.636899 6.507007 6.369417 6.236814 6.106056</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [49] 5.968965 5.814315</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 6.270010 6.082550 5.889972 5.702741 5.530305 5.379633 5.252398 5.092039</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] 5.173308 5.324168 5.475974 5.580021 5.667102 5.680012 5.654067 5.644670</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [17] 5.606699 5.520299 5.529439 5.634675 5.850499 6.147210 6.368690 6.421104</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [25] 6.362278 6.219717 6.067035 5.880448 5.625409 5.377184 5.220448 5.199066</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [33] 5.358029 5.624210 5.875486 6.152401 6.380719 6.448769 6.319636 6.050368</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [41] 5.709929 5.299326 4.768942 4.505018 4.299882 4.119152 3.963848 3.831641</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [49] 3.725454 3.648635</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $Deseasonalized_Series</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           Jan         Feb         Mar         Apr         May         Jun</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.25957851  4.52193187  0.02561422 -3.27549941 -1.99589546  4.13998028</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 -2.04672860  1.60803141 -1.90842018  2.43786746 -0.86198753  0.60896968</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  0.84458113 -0.26273932 -1.61693994  2.28282104  0.11769854  1.45475363</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  0.88165649 -2.18341826  3.79622840 -1.10985701  3.11438950 -5.93789765</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  0.20759402 -3.55601444                                                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -2.29032198 -2.10394690 -0.06681251  1.55323455 -0.75662356  3.76178154</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  0.94402074  1.36569366 -1.58036144  0.79337891 -3.53736932 -1.51908017</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 -3.47876539 -0.14339897  0.54495008 -3.72495848  0.32205514  2.00015966</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  0.02356225  1.74585119  0.48899928  0.91475398  3.65797749 -4.47006681</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  4.11016450 -1.47798979                                                </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           Jul         Aug         Sep         Oct         Nov         Dec</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -2.21649517  0.10725422 -2.93539547  4.56402184  0.40703015  0.90443845</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  0.99414490  3.01317040 -1.08255028 -3.72915116 -1.65024827 -0.41441793</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  2.09395195 -2.13000316  0.97745102 -1.56435216 -2.01456178 -0.79842615</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -0.71419183 -0.98316224  2.89760126  0.55040795  3.04251466  0.04539699</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.25813562 -2.65640189  0.37158832 -1.62119705 -1.92669702  3.40696061</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 -1.15566053  2.56568355  0.58558674  4.11126311 -2.18614402  2.84024039</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  1.52064345  1.75701124 -3.16254365 -3.60315686  5.26844754 -4.00127593</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -0.76356336 -1.67491860  2.32858055  1.27422564 -0.95654792 -2.14960004</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 5                                                                        </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $breakpoints</span>
@@ -258,45 +263,45 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $trend</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            Jan          Feb          Mar          Apr          May          Jun</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.505499543  0.450383267  0.395266992  0.350320200  0.305373408  0.256020797</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  0.320205313  0.351735081  0.383264849  0.266527974  0.149791100  0.035967895</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 -0.155543116 -0.106065326 -0.056587536 -0.005831171  0.044925194  0.024138595</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -0.346100396 -0.360365501 -0.374630607 -0.228539627 -0.082448647 -0.022418368</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 -0.167253552 -0.201046378                                                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -0.773624038 -0.659721575 -0.545819112 -0.439357878 -0.332896644 -0.218688126</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 -0.248766948 -0.199139834 -0.149512720 -0.040840666  0.067831389  0.058325529</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  0.118659303  0.052116509 -0.014426286 -0.118837104 -0.223247922 -0.233653572</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  0.015532760 -0.005309078 -0.026150915  0.026434614  0.079020144  0.093407928</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  0.075085743  0.082064964                                                    </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            Jul          Aug          Sep          Oct          Nov          Dec</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.206668187  0.154062564  0.101456941  0.137626299  0.173795657  0.247000485</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 -0.077855310 -0.122196911 -0.166538512 -0.181957021 -0.197375529 -0.176459323</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  0.003351997 -0.025383946 -0.054119889 -0.086172752 -0.118225615 -0.232163006</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  0.037611911 -0.002619487 -0.042850885 -0.077995582 -0.113140280 -0.140196916</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -0.104479607  0.004766900  0.114013408  0.058714170  0.003414933 -0.122676008</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  0.048819669  0.002715919 -0.043387831 -0.024223320 -0.005058809  0.056800247</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 -0.244059223 -0.151013799 -0.057968375  0.025474311  0.108916997  0.062224879</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  0.107795713  0.099216325  0.090636937  0.083286426  0.075935914  0.075510829</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 5                                                                              </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $seasonality</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          Jan        Feb        Mar        Apr        May        Jun        Jul</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -0.2910249  0.8952919 -1.1473155  0.5228147  0.2790736  0.5356098  1.1184320</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 -0.2910249  0.8952919 -1.1473155  0.5228147  0.2790736  0.5356098  1.1184320</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 -0.2910249  0.8952919 -1.1473155  0.5228147  0.2790736  0.5356098  1.1184320</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -0.2910249  0.8952919 -1.1473155  0.5228147  0.2790736  0.5356098  1.1184320</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 -0.2910249  0.8952919                                                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  1.6003537  0.7767767  1.7193807 -0.5168061 -0.2059915  0.4939294 -1.8226118</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  1.6003537  0.7767767  1.7193807 -0.5168061 -0.2059915  0.4939294 -1.8226118</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  1.6003537  0.7767767  1.7193807 -0.5168061 -0.2059915  0.4939294 -1.8226118</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  1.6003537  0.7767767  1.7193807 -0.5168061 -0.2059915  0.4939294 -1.8226118</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  1.6003537  0.7767767                                                       </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          Aug        Sep        Oct        Nov        Dec</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -1.3123081 -0.1425125  0.1819775 -2.2929562  1.6529165</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 -1.3123081 -0.1425125  0.1819775 -2.2929562  1.6529165</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 -1.3123081 -0.1425125  0.1819775 -2.2929562  1.6529165</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -1.3123081 -0.1425125  0.1819775 -2.2929562  1.6529165</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -0.9838261  0.6407907 -0.7418191 -1.4165702  0.4563929</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 -0.9838261  0.6407907 -0.7418191 -1.4165702  0.4563929</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 -0.9838261  0.6407907 -0.7418191 -1.4165702  0.4563929</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -0.9838261  0.6407907 -0.7418191 -1.4165702  0.4563929</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 5                                                       </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $remainder</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           Jan         Feb         Mar         Apr         May         Jun</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -0.24592103  4.07154861 -0.36965277 -3.62581961 -2.30126886  3.88395948</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 -2.36693392  1.25629633 -2.29168503  2.17133948 -1.01177863  0.57300178</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  1.00012425 -0.15667400 -1.56035240  2.28865221  0.07277334  1.43061503</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  1.22775688 -1.82305276  4.17085901 -0.88131738  3.19683815 -5.91547928</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  0.37484757 -3.35496806                                                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           Jul         Aug         Sep         Oct         Nov         Dec</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -2.42316336 -0.04680834 -3.03685242  4.42639555  0.23323450  0.65743797</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  1.07200021  3.13536731 -0.91601177 -3.54719414 -1.45287274 -0.23795861</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  2.09059996 -2.10461921  1.03157091 -1.47817941 -1.89633616 -0.56626314</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -0.75180374 -0.98054275  2.94045214  0.62840353  3.15565494  0.18559391</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5                                                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            Jan          Feb          Mar          Apr          May          Jun</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -1.516697940 -1.444225320  0.479006601  1.992592431 -0.423726913  3.980469667</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  1.192787691  1.564833495 -1.430848721  0.834219571 -3.605200710 -1.577405698</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 -3.597424690 -0.195515484  0.559376367 -3.606121377  0.545303065  2.233813229</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  0.008029486  1.751160272  0.515150195  0.888319368  3.578957351 -4.563474741</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  4.035078757 -1.560054757                                                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            Jul          Aug          Sep          Oct          Nov          Dec</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.362615230 -2.661168793  0.257574910 -1.679911220 -1.930111949  3.529636614</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 -1.204480196  2.562967634  0.628974567  4.135486428 -2.181085207  2.783440145</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  1.764702672  1.908025041 -3.104575277 -3.628631176  5.159530538 -4.063500808</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -0.871359075 -1.774134928  2.237943617  1.190939215 -1.032483831 -2.225110865</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5                                                                              </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 </code></pre></div>
     </div>

@@ -7,9 +7,9 @@ Automatic Anomaly detection
 ``` r
 AnomalyDetection(
   timeseries,
+  breaks,
   frequency = 52,
   conf_level = 1.5,
-  breaks,
   window_len = 14
 )
 ```
@@ -20,26 +20,25 @@ AnomalyDetection(
 
   Given time series
 
+- breaks:
+
+  Breakpoints identified
+
 - frequency:
 
-  Timeseries frequency, defaults to 12 points
+  Time series frequency, defaults to 52 points
 
 - conf_level:
 
-  Confidence level for Anomaly detection
-
-- breaks:
-
-  breakpoints identified
+  Multiplier applied to the MAD when flagging anomalies
 
 - window_len:
 
-  Window length for anomaly detection
+  Window length for the moving median baseline
 
 ## Value
 
-the list of anomalies in the time series, along with the time series
-plot
+A list with the de-anomalized series and the anomaly positions
 
 ## Examples
 

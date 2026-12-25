@@ -5,7 +5,13 @@ Median level checks
 ## Usage
 
 ``` r
-MedianCleaning(timeseries, median_level = 0.5, breaks, frequency = 52)
+MedianCleaning(
+  timeseries,
+  median_level = 0.1,
+  breaks,
+  frequency = 52,
+  max_iter = 10000
+)
 ```
 
 ## Arguments
@@ -16,7 +22,8 @@ MedianCleaning(timeseries, median_level = 0.5, breaks, frequency = 52)
 
 - median_level:
 
-  Median distance between two levels
+  Maximum relative median distance between two adjacent levels for them
+  to be merged
 
 - breaks:
 
@@ -24,11 +31,15 @@ MedianCleaning(timeseries, median_level = 0.5, breaks, frequency = 52)
 
 - frequency:
 
-  Timeseries frequency, defaults to 12 points
+  Time series frequency, defaults to 52 points
+
+- max_iter:
+
+  Maximum number of merge iterations, used as an infinite loop guard
 
 ## Value
 
-The series cleaned with the median check
+The cleaned set of breakpoints
 
 ## Examples
 
@@ -37,5 +48,5 @@ MedianCleaning(timeseries = StructuralDecompose::Nile_dataset[,1], breaks = c(1,
 #> [1] 1 5
 
 MedianCleaning(timeseries = runif(n = 50, min = 1, max = 10), breaks = c(1,4,5))
-#> [1] 1 5
+#> [1] 1 4 5
 ```

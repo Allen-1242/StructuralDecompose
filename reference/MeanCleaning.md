@@ -5,7 +5,7 @@ Mean level checks
 ## Usage
 
 ``` r
-MeanCleaning(timeseries, mean_level = 0.5, breaks, frequency = 52)
+MeanCleaning(timeseries, mean_level = 0.25, breaks, window = 4)
 ```
 
 ## Arguments
@@ -16,26 +16,28 @@ MeanCleaning(timeseries, mean_level = 0.5, breaks, frequency = 52)
 
 - mean_level:
 
-  Mean distance between two levels
+  Minimum relative mean distance between the points on either side of a
+  breakpoint for it to be retained
 
 - breaks:
 
-  breakpoints returned
+  Breakpoints returned
 
-- frequency:
+- window:
 
-  Timeseries frequency, defaults to 12 points
+  Number of points on each side of a breakpoint used to compute the
+  local means
 
 ## Value
 
-The series cleaned with the mean check
+The cleaned set of breakpoints
 
 ## Examples
 
 ``` r
-MeanCleaning(timeseries = StructuralDecompose::Nile_dataset[,1], breaks = c(1,4,5), frequency = 1)
-#> Error in MeanCleaning(timeseries = StructuralDecompose::Nile_dataset[,     1], breaks = c(1, 4, 5), frequency = 1): unused argument (frequency = 1)
+MeanCleaning(timeseries = StructuralDecompose::Nile_dataset[,1], breaks = c(1,4,5))
+#> [1]   0 100
 
-MeanCleaning(timeseries = runif(n = 50, min = 1, max = 10), breaks = c(1,4,5), frequency = 12)
-#> Error in MeanCleaning(timeseries = runif(n = 50, min = 1, max = 10), breaks = c(1,     4, 5), frequency = 12): unused argument (frequency = 12)
+MeanCleaning(timeseries = runif(n = 50, min = 1, max = 10), breaks = c(1,4,5))
+#> [1]  0 50
 ```

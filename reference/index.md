@@ -9,6 +9,7 @@
 - [`MeanCleaning()`](MeanCleaning.md) : Mean level checks
 - [`MedianCleaning()`](MedianCleaning.md) : Median level checks
 - [`Nile_dataset`](Nile_dataset.md) : Nile River Dataset
-- [`Smoothing()`](Smoothing.md) : Smoothening of the time series
+- [`SeasonalBreaks()`](SeasonalBreaks.md) : Seasonal breakpoint pruning
+- [`Smoothing()`](Smoothing.md) : Smoothing of the time series
 - [`StructuralDecompose()`](StructuralDecompose.md) : Main decomposition
   algorithm

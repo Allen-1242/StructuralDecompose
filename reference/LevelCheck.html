@@ -43,7 +43,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">LevelCheck</span><span class="op">(</span><span class="va">timeseries</span>, level_length <span class="op">=</span> <span class="fl">10</span>, <span class="va">breaks</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">LevelCheck</span><span class="op">(</span><span class="va">timeseries</span>, <span class="va">breaks</span>, level_length <span class="op">=</span> <span class="fl">10</span>, max_iter <span class="op">=</span> <span class="fl">1e+05</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -54,17 +54,22 @@
 <dd><p>Given time series</p></dd>
 
 
-<dt id="arg-level-length">level_length<a class="anchor" aria-label="anchor" href="#arg-level-length"></a></dt>
-<dd><p>Mean distance between two levels</p></dd>
-
-
 <dt id="arg-breaks">breaks<a class="anchor" aria-label="anchor" href="#arg-breaks"></a></dt>
-<dd><p>breakpoints returned</p></dd>
+<dd><p>Breakpoints returned</p></dd>
+
+
+<dt id="arg-level-length">level_length<a class="anchor" aria-label="anchor" href="#arg-level-length"></a></dt>
+<dd><p>Minimum number of points required for a level</p></dd>
+
+
+<dt id="arg-max-iter">max_iter<a class="anchor" aria-label="anchor" href="#arg-max-iter"></a></dt>
+<dd><p>Maximum number of merge iterations, used as an infinite
+loop guard</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>The series cleaned with the minimum level check</p>
+    <p>The cleaned set of breakpoints</p>
     </div>
 
     <div class="section level2">
