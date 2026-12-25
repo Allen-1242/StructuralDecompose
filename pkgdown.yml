@@ -1,8 +1,8 @@
 pandoc: 3.8.3
-pkgdown: 2.2.0
+pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   Decomposition: Decomposition.html
   Example-Walkthrough: Example-Walkthrough.html
   package_intro: package_intro.html
-last_built: 2026-06-14T00:20Z
+last_built: 2026-12-25T06:21Z

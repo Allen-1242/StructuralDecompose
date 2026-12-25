@@ -11,6 +11,9 @@ significant level shifts.
 The algorithm outputs the decomposed trend, seasonality, residuals, as
 well as anomalies detected.
 
+A Python version is available at
+[PyStructuralDecompose](https://github.com/Allen-1242/PyStructuralDecompose).
+
 ## Installation
 
 The `StructuralDecompose` package is now available on CRAN.
