@@ -4,19 +4,29 @@
 \alias{MedianCleaning}
 \title{Median level checks}
 \usage{
-MedianCleaning(timeseries, median_level = 0.5, breaks, frequency = 52)
+MedianCleaning(
+  timeseries,
+  median_level = 0.1,
+  breaks,
+  frequency = 52,
+  max_iter = 10000
+)
 }
 \arguments{
 \item{timeseries}{Given time series}
 
-\item{median_level}{Median distance between two levels}
+\item{median_level}{Maximum relative median distance between two adjacent
+levels for them to be merged}
 
 \item{breaks}{Breaks identified}
 
-\item{frequency}{Timeseries frequency, defaults to 12 points}
+\item{frequency}{Time series frequency, defaults to 52 points}
+
+\item{max_iter}{Maximum number of merge iterations, used as an infinite
+loop guard}
 }
 \value{
-The series cleaned with the median check
+The cleaned set of breakpoints
 }
 \description{
 Median level checks

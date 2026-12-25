@@ -6,25 +6,25 @@
 \usage{
 AnomalyDetection(
   timeseries,
+  breaks,
   frequency = 52,
   conf_level = 1.5,
-  breaks,
   window_len = 14
 )
 }
 \arguments{
 \item{timeseries}{Given time series}
 
-\item{frequency}{Timeseries frequency, defaults to 12 points}
+\item{breaks}{Breakpoints identified}
 
-\item{conf_level}{Confidence level for Anomaly detection}
+\item{frequency}{Time series frequency, defaults to 52 points}
 
-\item{breaks}{breakpoints identified}
+\item{conf_level}{Multiplier applied to the MAD when flagging anomalies}
 
-\item{window_len}{Window length for anomaly detection}
+\item{window_len}{Window length for the moving median baseline}
 }
 \value{
-the list of anomalies in the time series, along with the time series plot
+A list with the de-anomalized series and the anomaly positions
 }
 \description{
 Automatic Anomaly detection

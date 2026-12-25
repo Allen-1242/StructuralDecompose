@@ -14,19 +14,24 @@ BreakPoints(
 \arguments{
 \item{timeseries}{Given time series}
 
-\item{frequency}{Timeseries frequency, defaults to 12 points}
+\item{frequency}{Time series frequency, defaults to 52 points}
 
-\item{break_algorithm}{Breakpoint algorithm to be used. Defaults to strucchange}
+\item{break_algorithm}{Breakpoint algorithm to be used. One of
+'strucchange', 'changepoint' or 'segmented'. Defaults to 'strucchange'}
 
-\item{break_level}{Additional parameters for breakpoint algorithm}
+\item{break_level}{Additional parameter for the breakpoint algorithm.
+For 'strucchange' this is the minimal segment size h, as a fraction of
+the series length. Short series need a larger value. Defaults to 0.05}
 }
 \value{
-A list of breakpoints
+A numeric vector of breakpoints, always including 0 and the
+  series length
 }
 \description{
 Generation of breakpoints
 }
 \examples{
 BreakPoints(timeseries = seq(100), frequency = 52, break_level = 0.05)
-BreakPoints(timeseries = StructuralDecompose::Nile_dataset[,1], frequency = 52)
+BreakPoints(timeseries = StructuralDecompose::Nile_dataset[,1],
+            frequency = 52, break_level = 0.1)
 }
