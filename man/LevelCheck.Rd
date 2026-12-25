@@ -4,17 +4,20 @@
 \alias{LevelCheck}
 \title{Minimum level length checks}
 \usage{
-LevelCheck(timeseries, level_length = 10, breaks)
+LevelCheck(timeseries, breaks, level_length = 10, max_iter = 1e+05)
 }
 \arguments{
 \item{timeseries}{Given time series}
 
-\item{level_length}{Mean distance between two levels}
+\item{breaks}{Breakpoints returned}
 
-\item{breaks}{breakpoints returned}
+\item{level_length}{Minimum number of points required for a level}
+
+\item{max_iter}{Maximum number of merge iterations, used as an infinite
+loop guard}
 }
 \value{
-The series cleaned with the minimum level check
+The cleaned set of breakpoints
 }
 \description{
 Minimum level length checks

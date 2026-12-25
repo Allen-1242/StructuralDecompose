@@ -20,7 +20,7 @@ In this example, we will go through the various features of StructuralDecompose.
 
 # Getting Started
 
-StructuralDecompose primarily relies on 'Strucchange' and 'changepoints' for the detection of breakpoints. Other packages will be added soon. Currently the smoothening algorithm defaults to loess, but we will add further smoothening algorithms in the future.
+StructuralDecompose primarily relies on 'Strucchange' and 'changepoints' for the detection of breakpoints. Other packages will be added soon. Currently the smoothening algorithm defaults to lowess, but we will add further smoothening algorithms in the future.
 
 ```{r libraries}
 suppressMessages(suppressWarnings(library(changepoint)))
@@ -83,9 +83,26 @@ Let's see it's behavior with StructuralDecompose
 ```{r New smoothening with old data}
 
 Results <- StructuralDecompose::StructuralDecompose(Data = data)
-  
-matplot(cbind(Results$trend_line, data), type = 'l', xlab = 'Years', ylab = 'Annual Flow of the Nile (10^8 m^3', main = 'New Trend vs Base Data')
+```
 
+The breakpoints include the start (0) and the end of the series. Any value in between is a level shift that the algorithm found. The series starts in 1871, so we can turn its position into a year.
+
+```{r Breakpoints}
+Results$breakpoints
+
+level_shift <- setdiff(Results$breakpoints, c(0, length(data)))
+shift_year <- 1870 + level_shift
+shift_year
+```
+
+The dashed red line marks the breakpoint. `r paste(shift_year, collapse = ', ')` is the last year of the higher level, before the flow drops.
+
+```{r New trend with breakpoint}
+years <- 1870 + seq_along(data)
+
+matplot(years, cbind(Results$trend_line, data), type = 'l', lty = 1, col = c('blue', 'grey40'), xlab = 'Years', ylab = 'Annual Flow of the Nile (10^8 m^3)', main = 'New Trend vs Base Data')
+abline(v = shift_year, col = 'red', lty = 2)
+legend('topright', legend = c('Trend', 'Data', 'Breakpoint'), col = c('blue', 'grey40', 'red'), lty = c(1, 1, 2), bty = 'n')
 ```
 
 As we can see, the algorithm treats the series as two separate time series, and smoothens each one. This delivers a superior decomposition.

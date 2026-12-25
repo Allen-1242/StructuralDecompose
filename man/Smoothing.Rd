@@ -2,26 +2,33 @@
 % Please edit documentation in R/StructuralDecompose.R
 \name{Smoothing}
 \alias{Smoothing}
-\title{Smoothening of the time series}
+\title{Smoothing of the time series}
 \usage{
-Smoothing(timeseries, frequency = 52, smoothening_algorithm = "lowess", breaks)
+Smoothing(
+  timeseries,
+  breaks,
+  frequency = 52,
+  smoothing_algorithm = "lowess",
+  span = 0.3
+)
 }
 \arguments{
 \item{timeseries}{Given time series}
 
-\item{frequency}{Timeseries frequency, defaults to 12 points}
+\item{breaks}{Breakpoints identified by the previous algorithms}
 
-\item{smoothening_algorithm}{Smoothening algorithm required}
+\item{frequency}{Time series frequency, defaults to 52 points}
 
-\item{breaks}{Breakpoints identified by the previous algorithm}
+\item{smoothing_algorithm}{Smoothing algorithm to use. One of 'lowess',
+'SMA' or 'loess'. Defaults to 'lowess'}
 
-\item{lowess}{Lowess smoothener}
+\item{span}{Smoother span passed to the lowess and loess algorithms}
 }
 \value{
-The smoothened time series
+The smoothed trend line
 }
 \description{
-Smoothening of the time series
+Smoothing of the time series
 }
 \examples{
 Smoothing(timeseries = StructuralDecompose::Nile_dataset[,1], breaks = c(4, 50, 80))

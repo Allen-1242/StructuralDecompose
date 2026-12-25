@@ -21,7 +21,8 @@ NULL
 #' @param break_algorithm Breakpoint algorithm to be used. One of
 #'   'strucchange', 'changepoint' or 'segmented'. Defaults to 'strucchange'
 #' @param break_level Additional parameter for the breakpoint algorithm.
-#'   For 'strucchange' this is the minimal segment size h
+#'   For 'strucchange' this is the minimal segment size h, as a fraction of
+#'   the series length. Short series need a larger value. Defaults to 0.05
 #'
 #' @return A numeric vector of breakpoints, always including 0 and the
 #'   series length
@@ -32,7 +33,7 @@ NULL
 #' @importFrom stats lm
 #' @export
 #'
-BreakPoints <- function(timeseries, frequency = 52, break_algorithm = 'strucchange', break_level = 0.01)
+BreakPoints <- function(timeseries, frequency = 52, break_algorithm = 'strucchange', break_level = 0.05)
 {
   if (!break_algorithm %in% c('strucchange', 'changepoint', 'segmented'))
   {
@@ -46,7 +47,13 @@ BreakPoints <- function(timeseries, frequency = 52, break_algorithm = 'strucchan
   {
     bp <- tryCatch(
       strucchange::breakpoints(timeseries ~ 1, h = break_level)$breakpoints,
-      error = function(e) NA
+      error = function(e)
+      {
+        warning('strucchange could not look for breakpoints, so none were used: ',
+                conditionMessage(e), '. For a short series, try a larger break_level.',
+                call. = FALSE)
+        NA
+      }
     )
   }
 
@@ -530,7 +537,9 @@ Smoothing <- function(timeseries, breaks, frequency = 52, smoothing_algorithm = 
 #' @param frequency Frequency of the time series
 #' @param break_algorithm Breakpoints algorithm used. Defaults to strucchange
 #' @param smoothening_algorithm Smoothing algorithm used. Defaults to lowess
-#' @param break_level Break level for the breakpoints algorithm
+#' @param break_level Break level for the breakpoints algorithm. For
+#'   'strucchange' this is the minimal segment size, as a fraction of the
+#'   series length. Short series need a larger value. Defaults to 0.05
 #' @param median_level Average median distance between two levels
 #' @param mean_level Average mean distance between a group of points near breakpoints
 #' @param level_length Minimum number of points required to determine a level
@@ -548,7 +557,7 @@ Smoothing <- function(timeseries, breaks, frequency = 52, smoothing_algorithm = 
 #' @importFrom stats ts stl
 #' @export
 #'
-StructuralDecompose <- function(Data, frequency = 12, break_algorithm = 'strucchange', smoothening_algorithm = 'lowess', break_level = 0.01, median_level = 0.1, mean_level = 0.25, level_length = 12, conf_level = 2, window_len = 12, plot = FALSE)
+StructuralDecompose <- function(Data, frequency = 12, break_algorithm = 'strucchange', smoothening_algorithm = 'lowess', break_level = 0.05, median_level = 0.1, mean_level = 0.25, level_length = 12, conf_level = 2, window_len = 12, plot = FALSE)
 {
 
   # Initial sanity checks

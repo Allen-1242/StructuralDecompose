@@ -10,10 +10,10 @@ StructuralDecompose(
   break_algorithm = "strucchange",
   smoothening_algorithm = "lowess",
   break_level = 0.05,
-  median_level = 0.5,
-  mean_level = 0.5,
+  median_level = 0.1,
+  mean_level = 0.25,
   level_length = 12,
-  conf_level = 0.5,
+  conf_level = 2,
   window_len = 12,
   plot = FALSE
 )
@@ -21,15 +21,17 @@ StructuralDecompose(
 \arguments{
 \item{Data}{Time series required}
 
-\item{frequency}{Frequency of the tine series}
+\item{frequency}{Frequency of the time series}
 
-\item{break_algorithm}{breakpoints algorithm used. Defaults to strucchange}
+\item{break_algorithm}{Breakpoints algorithm used. Defaults to strucchange}
 
 \item{smoothening_algorithm}{Smoothing algorithm used. Defaults to lowess}
 
-\item{break_level}{Break level for the breakpoints algorithm}
+\item{break_level}{Break level for the breakpoints algorithm. For
+'strucchange' this is the minimal segment size, as a fraction of the
+series length. Short series need a larger value. Defaults to 0.05}
 
-\item{median_level}{Average median distance between two level}
+\item{median_level}{Average median distance between two levels}
 
 \item{mean_level}{Average mean distance between a group of points near breakpoints}
 
@@ -37,12 +39,15 @@ StructuralDecompose(
 
 \item{conf_level}{Confidence level for Anomaly detection, best to keep this a static value}
 
-\item{window_len}{Length of the Moving window for Anomaly Detection}
+\item{window_len}{Length of the moving window for Anomaly Detection}
 
-\item{plot}{True of False indicating if you want the internal plots to be generated}
+\item{plot}{TRUE or FALSE indicating if a summary plot of the decomposition
+should be drawn}
 }
 \value{
-The decomposed time series along with a host of other metrics
+A list containing the anomalies, the trend line, the deseasonalized
+  series, the final breakpoints and the STL trend, seasonality and
+  remainder components
 }
 \description{
 Main decomposition algorithm

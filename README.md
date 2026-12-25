@@ -27,7 +27,7 @@ You can install it like so:
 | Type        | Source | Command                                                               |
 |-------------|--------|-----------------------------------------------------------------------|
 | Release     | CRAN   | `install.packages("StructuralDecompose")`                             |
-| Development | GitHub | `devtools::install_github("StructuralDecompose/StructuralDecompose")` |
+| Development | GitHub | `devtools::install_github("Allen-1242/StructuralDecompose")` |
 
 Once installed, load the package using:
 

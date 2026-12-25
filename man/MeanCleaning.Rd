@@ -4,25 +4,27 @@
 \alias{MeanCleaning}
 \title{Mean level checks}
 \usage{
-MeanCleaning(timeseries, mean_level = 0.5, breaks, frequency = 52)
+MeanCleaning(timeseries, mean_level = 0.25, breaks, window = 4)
 }
 \arguments{
 \item{timeseries}{Given time series}
 
-\item{mean_level}{Mean distance between two levels}
+\item{mean_level}{Minimum relative mean distance between the points on
+either side of a breakpoint for it to be retained}
 
-\item{breaks}{breakpoints returned}
+\item{breaks}{Breakpoints returned}
 
-\item{frequency}{Timeseries frequency, defaults to 12 points}
+\item{window}{Number of points on each side of a breakpoint used to
+compute the local means}
 }
 \value{
-The series cleaned with the mean check
+The cleaned set of breakpoints
 }
 \description{
 Mean level checks
 }
 \examples{
-MeanCleaning(timeseries = StructuralDecompose::Nile_dataset[,1], breaks = c(1,4,5), frequency = 1)
+MeanCleaning(timeseries = StructuralDecompose::Nile_dataset[,1], breaks = c(1,4,5))
 
-MeanCleaning(timeseries = runif(n = 50, min = 1, max = 10), breaks = c(1,4,5), frequency = 12)
+MeanCleaning(timeseries = runif(n = 50, min = 1, max = 10), breaks = c(1,4,5))
 }
