@@ -5,7 +5,11 @@
 
 [![CRAN
 status](https://www.r-pkg.org/badges/version/StructuralDecompose)](https://CRAN.R-project.org/package=StructuralDecompose)
-<!-- badges: end --> **Note:** Website documentation is still under
+[![GitHub version](https://img.shields.io/github/r-package/v/Allen-1242/StructuralDecompose?label=GitHub)](https://github.com/Allen-1242/StructuralDecompose)
+[![Total CRAN downloads](https://cranlogs.r-pkg.org/badges/grand-total/StructuralDecompose)](https://CRAN.R-project.org/package=StructuralDecompose)
+<!-- badges: end -->
+
+**Note:** Website documentation is still under
 construction.
 
 Published write up, will be coming soon to the R Journal : https://arxiv.org/pdf/2510.04974
