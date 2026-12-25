@@ -1,5 +1,7 @@
 # StructuralDecompose
 
+**Note:** Website documentation is still under construction.
+
 Published write up, will be coming soon to the R Journal :
 <https://arxiv.org/pdf/2510.04974>
 
